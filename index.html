@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosario Perpetuo · Wilson Tamayo</title>
+<meta name="description" content="Novena de Rosario perpetuo por el eterno descanso de Wilson Tamayo. Elige una hora y únete en oración desde cualquier lugar del mundo.">
+<meta property="og:title" content="Rosario Perpetuo por Wilson Tamayo">
+<meta property="og:description" content="9 días · 24 horas · Elige tu hora y reza el Santo Rosario por su alma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{
+    --bg:#0d1424; --bg2:#121b30; --card:#17223b; --card2:#1d2a48; --line:#2a3858;
+    --gold:#d8b45a; --gold2:#f0d78c; --goldsoft:rgba(216,180,90,.16);
+    --text:#f4efe3; --muted:#a8b1c7; --dim:#6d7892;
+    --empty:#2b3756; --partial:#8a7340; --full:#d8b45a; --past:#1a2238;
+    --danger:#e57373; --ok:#7fc8a9;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55}
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.3px;margin:0}
+  a{color:var(--gold2)}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  #demoBanner{background:#3b2f12;color:var(--gold2);text-align:center;padding:8px 14px;font-size:13px}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;background:
+      radial-gradient(1000px 500px at 80% 10%, rgba(216,180,90,.13), transparent 60%),
+      radial-gradient(700px 400px at 0% 100%, rgba(80,110,180,.18), transparent 60%),
+      linear-gradient(180deg,#0b1120,#0d1424);border-bottom:1px solid var(--line)}
+  .hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:56px 20px 48px;max-width:1180px;margin:0 auto}
+  .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:600;margin:0 0 14px}
+  .hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05}
+  .hero h1 span{color:var(--gold2);font-style:italic}
+  .dates{color:var(--muted);margin:14px 0 0;font-size:15px}
+  .photo{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin-bottom:16px;display:block}
+  blockquote{margin:22px 0;padding:14px 18px;border-left:3px solid var(--gold);background:var(--goldsoft);border-radius:0 12px 12px 0;font-family:"Cormorant Garamond",serif;font-size:21px;font-style:italic;color:#f7ecd0}
+  .lead{color:var(--muted);max-width:560px;margin:0 0 22px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{border:0;border-radius:999px;padding:12px 22px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s, box-shadow .15s, background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1f05;box-shadow:0 6px 24px rgba(216,180,90,.25)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--gold)}
+  .btn.small{padding:8px 14px;font-size:13px}
+  .now-box{margin-top:26px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(23,34,59,.6);font-size:14px;max-width:560px}
+  .now-box .pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-right:8px;box-shadow:0 0 0 0 rgba(216,180,90,.7);animation:pulse 1.8s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(216,180,90,0)}100%{box-shadow:0 0 0 0 rgba(216,180,90,0)}}
+
+  .ring-wrap{position:relative;width:100%;max-width:400px;aspect-ratio:1;margin:0 auto}
+  .ring-wrap svg{width:100%;height:100%}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+  .ring-center strong{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:1;color:var(--gold2)}
+  .ring-center span{color:var(--muted);font-size:13px;max-width:150px}
+  .ring-center .cross{font-size:26px;color:var(--gold);margin-bottom:6px}
+  .bead{fill:#3d4d74;transition:fill .4s}
+  .bead.partial{fill:var(--partial)} .bead.full{fill:var(--full)} .bead.now{fill:#fff}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:1180px;margin:-1px auto 0;padding:24px 20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:center}
+  .stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold2);line-height:1.1}
+  .stat span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+  .progress{max-width:1180px;margin:0 auto;padding:0 20px}
+  .bar{height:10px;border-radius:99px;background:var(--empty);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .8s}
+
+  section.block{max-width:1180px;margin:0 auto;padding:44px 20px 10px}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .sec-head h2{font-size:36px}
+  .sec-head p{color:var(--muted);margin:4px 0 0}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .toggle{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
+  .toggle input{accent-color:var(--gold)}
+  .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .seg button{background:none;border:0;color:var(--muted);padding:6px 12px;border-radius:999px;font-size:13px}
+  .seg button.on{background:var(--gold);color:#2a1f05;font-weight:600}
+
+  /* HEATMAP */
+  .heat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto}
+  .heat{display:grid;grid-template-columns:64px repeat(24,minmax(16px,1fr));gap:4px;min-width:620px}
+  .heat .hh{font-size:10px;color:var(--dim);text-align:center}
+  .heat .dl{font-size:12px;color:var(--muted);display:flex;align-items:center;cursor:pointer;white-space:nowrap}
+  .heat .dl.on{color:var(--gold2);font-weight:600}
+  .cell{aspect-ratio:1;border-radius:4px;background:var(--empty);border:0;padding:0;transition:transform .1s}
+  .cell:hover{transform:scale(1.25);outline:1px solid var(--gold2)}
+  .cell.partial{background:var(--partial)} .cell.full{background:var(--full)}
+  .cell.past{opacity:.35}
+  .cell.now{outline:2px solid #fff;outline-offset:1px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+
+  /* DAY TABS & SLOTS */
+  .day-tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 14px;scrollbar-width:thin}
+  .day-tab{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:10px 14px;text-align:left;min-width:118px}
+  .day-tab small{display:block;color:var(--muted);font-size:11px}
+  .day-tab .mini{height:4px;border-radius:9px;background:var(--empty);margin-top:8px;overflow:hidden}
+  .day-tab .mini i{display:block;height:100%;background:var(--gold)}
+  .day-tab.on{border-color:var(--gold);background:var(--card2);box-shadow:0 0 0 1px var(--gold) inset}
+  .day-title{font-family:"Cormorant Garamond",serif;font-size:24px;margin:4px 0 12px;color:var(--gold2)}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .slot{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--empty);border-radius:14px;padding:12px 14px;transition:box-shadow .3s}
+  .slot.partial{border-left-color:var(--partial)} .slot.full{border-left-color:var(--full)}
+  .slot.past{opacity:.5}
+  .slot.now{box-shadow:0 0 0 2px #fff inset}
+  .slot.flash{animation:flash 1.6s}
+  @keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--gold2),0 0 30px rgba(216,180,90,.5)}}
+  .slot-time{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+  .slot-time b{font-size:15px}
+  .slot-time small{color:var(--muted);font-size:11px;text-align:right}
+  .badge{font-size:10px;text-transform:uppercase;letter-spacing:1px;background:#fff;color:#111;border-radius:99px;padding:2px 8px;font-weight:700}
+  .cupos{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .cupo{display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:10px;padding:7px 10px;font-size:14px;min-height:38px}
+  .cupo .who{flex:1;min-width:0}
+  .cupo .who b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cupo .who span{color:var(--muted);font-size:12px}
+  .flag{width:22px;height:16px;border-radius:2px;object-fit:cover;flex:0 0 auto;background:var(--line)}
+  .cupo.free{border:1px dashed var(--line);background:transparent;padding:0}
+  .cupo.free button{width:100%;background:none;border:0;color:var(--gold2);padding:9px 10px;text-align:left;font-weight:500;border-radius:10px}
+  .cupo.free button:hover{background:var(--goldsoft)}
+  .cupo.free.disabled{color:var(--dim);padding:9px 10px;font-size:13px}
+  .empty-msg{color:var(--muted);padding:30px;text-align:center;grid-column:1/-1}
+
+  /* MAP */
+  #map .leaflet-tile-pane{filter:invert(1) hue-rotate(200deg) brightness(.9) contrast(.85) saturate(.6)}
+  #map{height:460px;border-radius:var(--radius);border:1px solid var(--line);background:#0b1020}
+  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#17223b;color:var(--text)}
+  .leaflet-popup-content{font-family:Inter,sans-serif;font-size:13px}
+  .leaflet-popup-content b{color:var(--gold2)}
+  .leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+  .countries{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;font-size:13px}
+  .chip b{color:var(--gold2)}
+
+  /* WALL */
+  .search{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 16px;min-width:240px;font:inherit}
+  .wall{columns:3 280px;column-gap:14px}
+  .country-group{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px}
+  .country-group h3{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .country-group h3 small{font-family:Inter;font-size:12px;color:var(--muted);margin-left:auto}
+  .person{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+  .person:first-of-type{border-top:0}
+  .person span{color:var(--muted);font-size:12px;text-align:right}
+
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:34px 20px 50px;text-align:center;color:var(--muted)}
+  footer .cta{justify-content:center;margin:14px 0}
+  footer p{font-family:"Cormorant Garamond",serif;font-size:20px;font-style:italic;color:#e9dfc3}
+
+  /* MODAL */
+  dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--text);padding:0;width:min(520px,94vw);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  dialog::backdrop{background:rgba(5,8,16,.75);backdrop-filter:blur(3px)}
+  .modal-body{padding:24px}
+  .modal-body h3{font-size:30px;margin-bottom:4px}
+  .modal-body .sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+  .field{display:grid;gap:6px;margin-bottom:14px}
+  .field label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .field input,.field select{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;font:inherit;width:100%}
+  .field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:transparent}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hp{position:absolute;left:-9999px}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+  .err{color:var(--danger);font-size:13px;min-height:18px}
+  .success{text-align:center}
+  .success .big{font-size:46px;color:var(--gold)}
+  .success .when{background:var(--bg2);border-radius:12px;padding:12px;margin:14px 0;font-size:15px}
+  .success .cta{justify-content:center}
+  .close-x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--muted);font-size:24px}
+
+  #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--card2);border:1px solid var(--gold);color:var(--text);padding:12px 18px;border-radius:12px;transition:transform .3s;z-index:2000;max-width:90vw}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+  .loading{color:var(--muted);font-size:13px}
+
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;padding-top:36px}
+    .ring-wrap{max-width:300px}
+    .stats{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:520px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .row2{grid-template-columns:1fr}
+    #map{height:340px}
+    .sec-head h2{font-size:30px}
+  }
+</style>
+</head>
+<body>
+
+<div id="demoBanner" hidden>Modo demostración: los registros se guardan solo en este navegador. Configura <code>API_URL</code> para guardarlos en Google Sheets.</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <img id="foto" class="photo" alt="" hidden>
+      <p class="eyebrow">Novena · Rosario perpetuo · 24 horas</p>
+      <h1>Por el eterno descanso de <span id="nombreDifunto">Wilson Tamayo</span></h1>
+      <p class="dates" id="fechas"></p>
+      <blockquote>Dale, Señor, el descanso eterno, y brille para él la luz perpetua. Descanse en paz. Amén.</blockquote>
+      <p class="lead">Durante nueve días, sin interrupción, ofrezcamos el Santo Rosario por su alma. Elige una hora libre, escribe tu nombre y únete a esta cadena de oración desde cualquier lugar del mundo.</p>
+      <div class="cta">
+        <button class="btn gold" id="btnNext">✦ Tomar el próximo horario libre</button>
+        <a class="btn ghost" href="#horarios">Ver todos los horarios</a>
+      </div>
+      <div class="now-box" id="ahora"><span class="loading">Cargando…</span></div>
+    </div>
+    <div class="ring-wrap" title="Cada cuenta es una hora de la novena">
+      <svg id="ring" viewBox="0 0 400 400" aria-hidden="true"></svg>
+      <div class="ring-center"><div class="cross">✝</div><strong id="pct">0%</strong><span>de las horas tienen a alguien rezando</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="stats" id="stats"></div>
+<div class="progress"><div class="bar"><i id="barFill"></i></div></div>
+
+<section class="block" id="horarios">
+  <div class="sec-head">
+    <div>
+      <h2>Horarios de oración</h2>
+      <p id="tzNote"></p>
+    </div>
+    <div class="controls">
+      <div class="seg" id="tzSeg" hidden>
+        <button data-tz="ref" class="on" id="tzRef">Hora Colombia</button>
+        <button data-tz="local" id="tzLocal">Mi hora</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="soloLibres"> Solo horarios con cupo</label>
+    </div>
+  </div>
+
+  <div class="heat-card">
+    <div class="heat" id="heat"></div>
+    <div class="legend">
+      <span><i style="background:var(--empty)"></i>Vacío</span>
+      <span><i style="background:var(--partial)"></i>Con cupo</span>
+      <span><i style="background:var(--full)"></i>Completo</span>
+      <span><i style="background:transparent;outline:2px solid #fff"></i>Ahora</span>
+      <span>Toca un cuadro para ir a esa hora</span>
+    </div>
+  </div>
+
+  <div class="day-tabs" id="dayTabs"></div>
+  <div class="day-title" id="dayTitle"></div>
+  <div class="slots" id="slots"></div>
+</section>
+
+<section class="block" id="mapa">
+  <div class="sec-head">
+    <div>
+      <h2>Una red de oración por el mundo</h2>
+      <p>Desde estos lugares hay personas comprometidas con el Rosario.</p>
+    </div>
+  </div>
+  <div id="map"></div>
+  <div class="countries" id="countries"></div>
+</section>
+
+<section class="block" id="muro">
+  <div class="sec-head">
+    <div>
+      <h2>Quienes se han comprometido</h2>
+      <p id="muroSub"></p>
+    </div>
+    <input class="search" id="buscar" type="search" placeholder="Buscar nombre o ciudad…">
+  </div>
+  <div class="wall" id="wall"></div>
+</section>
+
+<footer>
+  <p>«Bienaventurados los que lloran, porque ellos serán consolados.» (Mt 5,4)</p>
+  <div class="cta">
+    <a class="btn gold small" id="shareWa" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+    <button class="btn ghost small" id="copyLink">Copiar enlace</button>
+  </div>
+  <small>Virgen María, Reina del Santo Rosario, ruega por nosotros.</small>
+</footer>
+
+<dialog id="modal">
+  <button class="close-x" id="closeModal" aria-label="Cerrar">×</button>
+  <div class="modal-body" id="formView">
+    <h3>Me comprometo a rezar</h3>
+    <p class="sub">Reza el Santo Rosario por el alma de <span class="nd"></span> en la hora que elijas.</p>
+    <form id="form" autocomplete="on">
+      <div class="field"><label for="fNombre">Tu nombre</label><input id="fNombre" name="nombre" required maxlength="60" placeholder="Nombre y apellido"></div>
+      <div class="row2">
+        <div class="field"><label for="fCiudad">Ciudad</label><input id="fCiudad" name="ciudad" required maxlength="60" placeholder="Ej: Medellín"></div>
+        <div class="field"><label for="fPais">País</label><select id="fPais" name="pais" required></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="fDia">Día</label><select id="fDia" required></select></div>
+        <div class="field"><label for="fHora">Hora</label><select id="fHora" required></select></div>
+      </div>
+      <input class="hp" name="website" id="fWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="err" id="fErr"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="cancelBtn">Cancelar</button>
+        <button type="submit" class="btn gold" id="submitBtn">Inscribirme</button>
+      </div>
+    </form>
+  </div>
+  <div class="modal-body success" id="okView" hidden>
+    <div class="big">✝</div>
+    <h3>¡Gracias, <span id="okNombre"></span>!</h3>
+    <p class="sub">Tu hora quedó registrada.</p>
+    <div class="when" id="okWhen"></div>
+    <div class="cta">
+      <a class="btn gold small" id="gcal" target="_blank" rel="noopener">Agregar a Google Calendar</a>
+      <button class="btn ghost small" id="ics">Descargar recordatorio (.ics)</button>
+    </div>
+    <div class="cta" style="margin-top:10px">
+      <a class="btn ghost small" id="okShare" target="_blank" rel="noopener">Invitar por WhatsApp</a>
+      <button class="btn ghost small" id="otraHora">Tomar otra hora</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* =====================================================================
+   CONFIGURACIÓN — cambia solo esto
+   ===================================================================== */
+const CONFIG = {
+  // URL de la aplicación web de Google Apps Script (ver INSTRUCCIONES.md).
+  // Déjala vacía para probar en "modo demostración".
+  API_URL: '',
+  NOMBRE: 'Wilson Tamayo',
+  FECHA_INICIO: '2026-12-21',   // Día 1 empieza a las 12:00 a. m. (hora de referencia)
+  DIAS: 9,
+  CUPOS_POR_HORA: 2,
+  ZONA: 'America/Bogota',       // zona horaria de referencia
+  ZONA_NOMBRE: 'Colombia',
+  OFFSET_HORAS: -5,             // desfase UTC de la zona (Colombia = -5, sin horario de verano)
+  FOTO_URL: '',                 // opcional: URL de una foto (ej. 'wilson.jpg')
+  PAIS_POR_DEFECTO: 'CO',
+  REFRESCAR_SEG: 60,
+};
+/* ===================================================================== */
+
+const HORA = 3600e3;
+const TOTAL = CONFIG.DIAS * 24;
+const [Y, M, D] = CONFIG.FECHA_INICIO.split('-').map(Number);
+const BASE = Date.UTC(Y, M - 1, D) - CONFIG.OFFSET_HORAS * HORA;
+const slotStart = i => new Date(BASE + i * HORA);
+const slotEnd = i => new Date(BASE + (i + 1) * HORA);
+const SAME_TZ = new Date(BASE).getTimezoneOffset() === -CONFIG.OFFSET_HORAS * 60;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const state = { inscritos: [], bySlot: [], day: 0, local: false, soloLibres: false, firstMap: true };
+
+/* ---------- Fechas y horas ---------- */
+const fmt = (opts, local) => new Intl.DateTimeFormat('es', { ...opts, ...(local ? {} : { timeZone: CONFIG.ZONA }) });
+const fHora = (d, local = state.local) => fmt({ hour: 'numeric', minute: '2-digit', hour12: true }, local).format(d);
+const fFecha = (d, local = state.local) => fmt({ weekday: 'long', day: 'numeric', month: 'long' }, local).format(d);
+const fCorta = (d, local = state.local) => fmt({ weekday: 'short', day: 'numeric', month: 'short' }, local).format(d);
+const slotRange = (i, local = state.local) => `${fHora(slotStart(i), local)} – ${fHora(slotEnd(i), local)}`;
+const dayDate = d => slotStart(d * 24);
+const currentSlot = () => Math.floor((Date.now() - BASE) / HORA);
+const isPast = i => slotEnd(i).getTime() <= Date.now();
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* ---------- Países ---------- */
+const CODES = 'AR BO BR CL CO CR CU DO EC SV GT HN MX NI PA PY PE PR UY VE US CA ES IT FR DE PT GB IE NL BE CH AT PL CZ HU HR RO GR SE NO DK FI LU AD MC VA MT AU NZ JP KR CN PH IN IL LB ZA NG KE AE RU UA'.split(' ');
+const regionNames = new Intl.DisplayNames(['es'], { type: 'region' });
+const paisNombre = cc => { try { return regionNames.of(cc) } catch { return cc } };
+const flag = cc => cc ? `<img class="flag" src="https://flagcdn.com/w40/${esc(cc.toLowerCase())}.png" alt="${esc(paisNombre(cc))}" loading="lazy">` : '';
+
+/* ---------- API (Google Apps Script) o modo demo ---------- */
+const mem = {};
+const store = {
+  get(k) { try { return localStorage.getItem(k) } catch { return mem[k] ?? null } },
+  set(k, v) { try { localStorage.setItem(k, v) } catch { mem[k] = v } },
+};
+const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:';
+const DEMO_KEY = 'rosario-demo-v1';
+const demo = {
+  seed() {
+    const s = [
+      ['María Restrepo','Medellín','CO',6.2442,-75.5812,0],['Juan Carlos Gómez','Bogotá','CO',4.711,-74.0721,0],
+      ['Luz Elena Tamayo','Medellín','CO',6.2442,-75.5812,1],['Andrés Ospina','Envigado','CO',6.1759,-75.5917,2],
+      ['Ana Sofía Ruiz','Madrid','ES',40.4168,-3.7038,3],['Carlos Mejía','Miami','US',25.7617,-80.1918,5],
+      ['Paola Zuluaga','Quito','EC',-0.1807,-78.4678,6],['Rosa Valencia','Lima','PE',-12.0464,-77.0428,8],
+      ['Diego Hernández','Ciudad de México','MX',19.4326,-99.1332,9],['Gloria Cardona','Cali','CO',3.4516,-76.532,12],
+      ['Fernando Arango','Santiago','CL',-33.4489,-70.6693,20],['Beatriz Londoño','Nueva York','US',40.7128,-74.006,24],
+      ['Teresa Gil','Roma','IT',41.9028,12.4964,30],['Jorge Tamayo','Itagüí','CO',6.1846,-75.5991,48],
+    ];
+    return s.map(([nombre, ciudad, pais, lat, lng, slot]) => ({ nombre, ciudad, pais, lat, lng, slot }));
+  },
+  list() {
+    let d = JSON.parse(store.get(DEMO_KEY) || 'null');
+    if (!d) { d = IS_LOCAL ? this.seed() : []; store.set(DEMO_KEY, JSON.stringify(d)); }
+    return d;
+  },
+  async register(p) {
+    const d = this.list();
+    if (d.filter(x => x.slot === p.slot).length >= CONFIG.CUPOS_POR_HORA) throw new Error('Esa hora ya se llenó. Elige otra, por favor.');
+    let lat = null, lng = null;
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&city=${encodeURIComponent(p.ciudad)}&countrycodes=${p.pais}`);
+      const j = await r.json(); if (j[0]) { lat = +j[0].lat; lng = +j[0].lon; }
+    } catch {}
+    d.push({ ...p, lat, lng }); store.set(DEMO_KEY, JSON.stringify(d));
+    return d;
+  }
+};
+const api = {
+  async list() {
+    if (!CONFIG.API_URL) return demo.list();
+    const r = await fetch(CONFIG.API_URL + '?t=' + Date.now());
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Error');
+    return j.inscritos;
+  },
+  async register(p) {
+    if (!CONFIG.API_URL) return demo.register(p);
+    const r = await fetch(CONFIG.API_URL, { method: 'POST', body: JSON.stringify(p) });
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || 'No se pudo registrar');
+    return j.inscritos;
+  }
+};
+
+function setData(list) {
+  state.inscritos = (list || []).map(x => ({ ...x, slot: +x.slot, lat: x.lat === '' || x.lat == null ? null : +x.lat, lng: x.lng === '' || x.lng == null ? null : +x.lng }))
+    .filter(x => x.slot >= 0 && x.slot < TOTAL);
+  state.bySlot = Array.from({ length: TOTAL }, () => []);
+  state.inscritos.forEach(x => state.bySlot[x.slot].push(x));
+  renderAll();
+}
+const status = i => { const n = state.bySlot[i]?.length || 0; return n >= CONFIG.CUPOS_POR_HORA ? 'full' : n > 0 ? 'partial' : 'empty'; };
+const hasRoom = i => !isPast(i) && (state.bySlot[i]?.length || 0) < CONFIG.CUPOS_POR_HORA;
+
+/* ---------- Render ---------- */
+function renderAll() { renderRing(); renderStats(); renderNow(); renderHeat(); renderTabs(); renderSlots(); renderMap(); renderWall(); }
+
+let beads = [];
+function buildRing() {
+  const svg = $('#ring'), cx = 200, cy = 200, R = 176, gap = 3, units = TOTAL + CONFIG.DIAS * gap;
+  let html = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(216,180,90,.12)" stroke-width="1"/>`;
+  for (let i = 0; i < TOTAL; i++) {
+    const u = i + Math.floor(i / 24) * gap + gap / 2, a = (u / units) * 2 * Math.PI - Math.PI / 2;
+    const big = i % 24 === 0;
+    html += `<circle class="bead" data-i="${i}" cx="${(cx + R * Math.cos(a)).toFixed(2)}" cy="${(cy + R * Math.sin(a)).toFixed(2)}" r="${big ? 4.6 : 3.1}"><title>Día ${Math.floor(i / 24) + 1} · ${slotRange(i, false)}</title></circle>`;
+  }
+  svg.innerHTML = html; beads = [...svg.querySelectorAll('.bead')];
+}
+function renderRing() {
+  const now = currentSlot();
+  beads.forEach((b, i) => b.setAttribute('class', 'bead ' + (i === now ? 'now' : status(i))));
+  const cubiertas = state.bySlot.filter(a => a.length).length;
+  $('#pct').textContent = Math.round(cubiertas / TOTAL * 100) + '%';
+}
+
+function renderStats() {
+  const cubiertas = state.bySlot.filter(a => a.length).length;
+  const paises = new Set(state.inscritos.map(x => x.pais)).size;
+  const ciudades = new Set(state.inscritos.map(x => (x.ciudad + '|' + x.pais).toLowerCase())).size;
+  const libres = state.bySlot.reduce((s, a, i) => s + (isPast(i) ? 0 : Math.max(0, CONFIG.CUPOS_POR_HORA - a.length)), 0);
+  const items = [[CONFIG.DIAS, 'Días'], [TOTAL, 'Horas'], [state.inscritos.length, 'Inscripciones'], [libres, 'Cupos libres'], [paises, 'Países'], [ciudades, 'Ciudades']];
+  $('#stats').innerHTML = items.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('#barFill').style.width = (state.inscritos.length / (TOTAL * CONFIG.CUPOS_POR_HORA) * 100) + '%';
+}
+
+function renderNow() {
+  const i = currentSlot(), el = $('#ahora');
+  if (i < 0) {
+    const ms = BASE - Date.now(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / HORA), m = Math.floor(ms % HORA / 6e4);
+    el.innerHTML = `<span class="pulse"></span>La novena comienza en <b>${d ? d + ' d ' : ''}${h} h ${m} min</b> — ${cap(fFecha(slotStart(0), false))}, 12:00 a. m. (hora ${esc(CONFIG.ZONA_NOMBRE)}).`;
+  } else if (i >= TOTAL) {
+    el.innerHTML = `La novena ha concluido. Gracias a las <b>${state.inscritos.length}</b> personas que se unieron en oración. Que descanse en paz.`;
+  } else {
+    const who = state.bySlot[i];
+    el.innerHTML = `<span class="pulse"></span><b>Ahora mismo</b> (Día ${Math.floor(i / 24) + 1}, ${slotRange(i)}): ` +
+      (who.length ? who.map(x => `${esc(x.nombre)} <span style="color:var(--muted)">desde ${esc(x.ciudad)}</span>`).join(' · ')
+        : `nadie se ha inscrito en esta hora. <a href="#" data-join="${i}">¿Puedes rezar ahora?</a>`);
+  }
+}
+
+function renderHeat() {
+  const now = currentSlot();
+  let h = '<div></div>';
+  for (let c = 0; c < 24; c++) h += `<div class="hh">${c % 3 === 0 ? fHora(slotStart(c), false).replace(':00', '').replace(/\s/g, '') : ''}</div>`;
+  for (let d = 0; d < CONFIG.DIAS; d++) {
+    h += `<div class="dl ${d === state.day ? 'on' : ''}" data-day="${d}">Día ${d + 1}</div>`;
+    for (let c = 0; c < 24; c++) {
+      const i = d * 24 + c, n = state.bySlot[i].length;
+      h += `<button class="cell ${status(i)} ${isPast(i) ? 'past' : ''} ${i === now ? 'now' : ''}" data-go="${i}" title="Día ${d + 1} · ${slotRange(i, false)} (${esc(CONFIG.ZONA_NOMBRE)}) · ${n}/${CONFIG.CUPOS_POR_HORA}"></button>`;
+    }
+  }
+  $('#heat').innerHTML = h;
+}
+
+function renderTabs() {
+  $('#dayTabs').innerHTML = Array.from({ length: CONFIG.DIAS }, (_, d) => {
+    const n = state.bySlot.slice(d * 24, d * 24 + 24).reduce((s, a) => s + a.length, 0);
+    return `<button class="day-tab ${d === state.day ? 'on' : ''}" data-day="${d}"><b>Día ${d + 1}</b><small>${cap(fCorta(dayDate(d), false))} · ${n}/${24 * CONFIG.CUPOS_POR_HORA}</small><div class="mini"><i style="width:${n / (24 * CONFIG.CUPOS_POR_HORA) * 100}%"></i></div></button>`;
+  }).join('');
+}
+
+function renderSlots() {
+  const d = state.day, now = currentSlot();
+  $('#dayTitle').textContent = `Día ${d + 1} · ${cap(fFecha(dayDate(d), false))}`;
+  let html = '';
+  for (let c = 0; c < 24; c++) {
+    const i = d * 24 + c, who = state.bySlot[i], past = isPast(i);
+    if (state.soloLibres && !hasRoom(i)) continue;
+    const other = SAME_TZ ? '' : `<small>${state.local ? esc(CONFIG.ZONA_NOMBRE) + ': ' + slotRange(i, false) : 'Tu hora: ' + cap(fCorta(slotStart(i), true)) + ', ' + fHora(slotStart(i), true)}</small>`;
+    let cupos = who.map(x => `<li class="cupo">${flag(x.pais)}<div class="who"><b>${esc(x.nombre)}</b><span>${esc(x.ciudad)}, ${esc(paisNombre(x.pais))}</span></div></li>`).join('');
+    for (let k = who.length; k < CONFIG.CUPOS_POR_HORA; k++)
+      cupos += past ? `<li class="cupo free disabled">Hora ya pasada</li>` : `<li class="cupo free"><button data-join="${i}">+ Cupo libre — inscribirme</button></li>`;
+    html += `<article class="slot ${status(i)} ${past ? 'past' : ''} ${i === now ? 'now' : ''}" id="slot-${i}">
+      <div class="slot-time"><b>${slotRange(i)} ${i === now ? '<span class="badge">Ahora</span>' : ''}</b>${other}</div>
+      <ul class="cupos">${cupos}</ul></article>`;
+  }
+  $('#slots').innerHTML = html || `<div class="empty-msg">¡Todas las horas de este día ya tienen quien rece! 🙏 Prueba otro día.</div>`;
+}
+
+let map, layer;
+function renderMap() {
+  if (!window.L) { $('#map').innerHTML = '<div class="empty-msg">No se pudo cargar el mapa.</div>'; return; }
+  if (!map) {
+    map = L.map('map', { worldCopyJump: true, scrollWheelZoom: false }).setView([15, -40], 2);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 18 }).addTo(map);
+    layer = L.layerGroup().addTo(map);
+  }
+  layer.clearLayers();
+  const groups = {};
+  state.inscritos.forEach(x => {
+    const k = (x.ciudad.trim() + '|' + x.pais).toLowerCase();
+    (groups[k] ||= { ciudad: x.ciudad, pais: x.pais, lat: null, lng: null, gente: [] }).gente.push(x);
+    if (groups[k].lat == null && x.lat != null) { groups[k].lat = x.lat; groups[k].lng = x.lng; }
+  });
+  const pts = [];
+  Object.values(groups).filter(g => g.lat != null).forEach(g => {
+    const names = [...new Set(g.gente.map(x => x.nombre))];
+    const m = L.circleMarker([g.lat, g.lng], { radius: 6 + Math.sqrt(g.gente.length) * 3, color: '#f0d78c', weight: 1.5, fillColor: '#d8b45a', fillOpacity: .75 })
+      .bindPopup(`<b>${esc(g.ciudad)}, ${esc(paisNombre(g.pais))}</b><br>${g.gente.length} hora(s) de oración<br><br>${names.map(esc).join('<br>')}`);
+    layer.addLayer(m); pts.push([g.lat, g.lng]);
+  });
+  if (state.firstMap && pts.length) { map.fitBounds(pts, { padding: [40, 40], maxZoom: 5 }); state.firstMap = false; }
+
+  const byC = {};
+  state.inscritos.forEach(x => byC[x.pais] = (byC[x.pais] || 0) + 1);
+  $('#countries').innerHTML = Object.entries(byC).sort((a, b) => b[1] - a[1])
+    .map(([cc, n]) => `<span class="chip">${flag(cc)}${esc(paisNombre(cc))} <b>${n}</b></span>`).join('');
+}
+
+function renderWall() {
+  const q = $('#buscar').value.trim().toLowerCase();
+  const people = {};
+  state.inscritos.forEach(x => {
+    const k = (x.nombre + '|' + x.ciudad + '|' + x.pais).toLowerCase();
+    (people[k] ||= { ...x, slots: [] }).slots.push(x.slot);
+  });
+  const list = Object.values(people).filter(p => !q || (p.nombre + ' ' + p.ciudad + ' ' + paisNombre(p.pais)).toLowerCase().includes(q));
+  $('#muroSub').textContent = `${Object.keys(people).length} personas de ${new Set(state.inscritos.map(x => x.pais)).size} países.`;
+  const byC = {};
+  list.forEach(p => (byC[p.pais] ||= []).push(p));
+  $('#wall').innerHTML = Object.entries(byC).sort((a, b) => b[1].length - a[1].length).map(([cc, ps]) =>
+    `<div class="country-group"><h3>${flag(cc)}${esc(paisNombre(cc))}<small>${ps.length}</small></h3>` +
+    ps.sort((a, b) => a.nombre.localeCompare(b.nombre)).map(p =>
+      `<div class="person"><div>${esc(p.nombre)}<br><span style="text-align:left">${esc(p.ciudad)}</span></div><span>${p.slots.sort((a, b) => a - b).map(s => `Día ${Math.floor(s / 24) + 1}, ${fHora(slotStart(s))}`).join('<br>')}</span></div>`).join('') +
+    '</div>').join('') || '<div class="empty-msg">Aún no hay nadie aquí. ¡Sé el primero!</div>';
+}
+
+/* ---------- Interacción ---------- */
+function goTo(i, open) {
+  state.day = Math.floor(i / 24);
+  renderHeat(); renderTabs(); renderSlots();
+  const el = document.getElementById('slot-' + i);
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  if (open && hasRoom(i)) setTimeout(() => openModal(i), 450);
+}
+function nextFree() {
+  for (let i = Math.max(0, currentSlot()); i < TOTAL; i++) if (hasRoom(i)) return i;
+  return -1;
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-join],[data-go],[data-day]');
+  if (!t) return;
+  if (t.dataset.join != null) { e.preventDefault(); openModal(+t.dataset.join); }
+  else if (t.dataset.go != null) goTo(+t.dataset.go);
+  else if (t.dataset.day != null) { state.day = +t.dataset.day; renderHeat(); renderTabs(); renderSlots(); }
+});
+$('#btnNext').onclick = () => { const i = nextFree(); i < 0 ? toast('No quedan cupos libres. ¡Gracias a todos! 🙏') : goTo(i, true); };
+$('#soloLibres').onchange = e => { state.soloLibres = e.target.checked; renderSlots(); };
+$('#buscar').oninput = renderWall;
+$('#tzSeg').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.local = b.dataset.tz === 'local';
+  $('#tzRef').classList.toggle('on', !state.local); $('#tzLocal').classList.toggle('on', state.local);
+  renderAll();
+};
+
+/* ---------- Formulario ---------- */
+const modal = $('#modal');
+function fillPaises() {
+  const opts = CODES.map(cc => [cc, paisNombre(cc)]).sort((a, b) => a[1].localeCompare(b[1], 'es'));
+  $('#fPais').innerHTML = opts.map(([cc, n]) => `<option value="${cc}">${esc(n)}</option>`).join('');
+}
+function fillDias(sel) {
+  $('#fDia').innerHTML = Array.from({ length: CONFIG.DIAS }, (_, d) => {
+    const free = Array.from({ length: 24 }, (_, c) => d * 24 + c).some(hasRoom);
+    return `<option value="${d}" ${free ? '' : 'disabled'}>Día ${d + 1} · ${cap(fCorta(dayDate(d), false))}${free ? '' : ' (completo)'}</option>`;
+  }).join('');
+  $('#fDia').value = sel;
+}
+function fillHoras(d, sel) {
+  let h = '';
+  for (let c = 0; c < 24; c++) {
+    const i = d * 24 + c;
+    if (!hasRoom(i)) continue;
+    const n = state.bySlot[i].length;
+    h += `<option value="${i}">${fHora(slotStart(i))} (${CONFIG.CUPOS_POR_HORA - n} libre${CONFIG.CUPOS_POR_HORA - n > 1 ? "s" : ""})</option>`;
+  }
+  $('#fHora').innerHTML = h || '<option value="">Sin cupos este día</option>';
+  if (sel != null) $('#fHora').value = sel;
+}
+$('#fDia').onchange = e => fillHoras(+e.target.value);
+
+function openModal(i) {
+  if (!hasRoom(i)) { toast('Esa hora ya no tiene cupo.'); return; }
+  $('#formView').hidden = false; $('#okView').hidden = true; $('#fErr').textContent = '';
+  const saved = JSON.parse(store.get('rosario-yo') || '{}');
+  $('#fNombre').value = saved.nombre || ''; $('#fCiudad').value = saved.ciudad || '';
+  $('#fPais').value = saved.pais || CONFIG.PAIS_POR_DEFECTO;
+  const d = Math.floor(i / 24); fillDias(d); fillHoras(d, i);
+  modal.showModal();
+  setTimeout(() => (saved.nombre ? $('#submitBtn') : $('#fNombre')).focus(), 50);
+}
+$('#closeModal').onclick = $('#cancelBtn').onclick = () => modal.close();
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+$('#form').onsubmit = async e => {
+  e.preventDefault();
+  if ($('#fWeb').value) return;
+  const p = {
+    nombre: $('#fNombre').value.trim().replace(/\s+/g, ' '),
+    ciudad: $('#fCiudad').value.trim().replace(/\s+/g, ' '),
+    pais: $('#fPais').value,
+    slot: +$('#fHora').value,
+  };
+  if (!p.nombre || !p.ciudad || $('#fHora').value === '') { $('#fErr').textContent = 'Completa todos los campos.'; return; }
+  p.dia = Math.floor(p.slot / 24) + 1;
+  p.hora = `${cap(fFecha(slotStart(p.slot), false))}, ${slotRange(p.slot, false)}`;
+  const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = 'Guardando…'; $('#fErr').textContent = '';
+  try {
+    const list = await api.register(p);
+    store.set('rosario-yo', JSON.stringify({ nombre: p.nombre, ciudad: p.ciudad, pais: p.pais }));
+    setData(list);
+    showOk(p);
+  } catch (err) {
+    $('#fErr').textContent = err.message || 'No se pudo guardar. Intenta de nuevo.';
+    refresh();
+  } finally { btn.disabled = false; btn.textContent = 'Inscribirme'; }
+};
+
+const pad = n => String(n).padStart(2, '0');
+const icsDate = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
+let lastOk;
+function showOk(p) {
+  lastOk = p;
+  $('#formView').hidden = true; $('#okView').hidden = false;
+  $('#okNombre').textContent = p.nombre.split(' ')[0];
+  const s = slotStart(p.slot);
+  $('#okWhen').innerHTML = `<b>Día ${p.dia}</b> · ${cap(fFecha(s, false))}<br>${slotRange(p.slot, false)} (hora ${esc(CONFIG.ZONA_NOMBRE)})` +
+    (SAME_TZ ? '' : `<br><small style="color:var(--muted)">En tu hora: ${cap(fFecha(s, true))}, ${slotRange(p.slot, true)}</small>`);
+  const title = `Rosario por el alma de ${CONFIG.NOMBRE}`;
+  const det = `Rosario perpetuo · Día ${p.dia}. Mi hora de oración por el eterno descanso de ${CONFIG.NOMBRE}. ${location.href.split('#')[0]}`;
+  $('#gcal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${icsDate(s)}/${icsDate(slotEnd(p.slot))}&details=${encodeURIComponent(det)}`;
+  $('#okShare').href = waLink(`Me comprometí a rezar el Rosario por el alma de ${CONFIG.NOMBRE} (Día ${p.dia}, ${slotRange(p.slot, false)} hora ${CONFIG.ZONA_NOMBRE}). ¿Te unes? Hay horarios libres:`);
+}
+$('#ics').onclick = () => {
+  const p = lastOk; if (!p) return;
+  const s = slotStart(p.slot), e = slotEnd(p.slot);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Rosario//ES', 'BEGIN:VEVENT', `UID:rosario-${p.slot}-${Date.now()}@rosario`,
+    `DTSTAMP:${icsDate(new Date())}`, `DTSTART:${icsDate(s)}`, `DTEND:${icsDate(e)}`,
+    `SUMMARY:Rosario por el alma de ${CONFIG.NOMBRE}`, `DESCRIPTION:Rosario perpetuo - Día ${p.dia}`,
+    'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', 'DESCRIPTION:Hora del Rosario', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = `rosario-dia${p.dia}.ics`; a.click();
+};
+$('#otraHora').onclick = () => { const i = nextFree(); modal.close(); if (i >= 0) goTo(i, true); };
+
+/* ---------- Compartir ---------- */
+const waLink = txt => `https://wa.me/?text=${encodeURIComponent(txt + ' ' + location.href.split('#')[0])}`;
+$('#shareWa').href = waLink(`🙏 Rosario perpetuo por el eterno descanso de ${CONFIG.NOMBRE}. 9 días, 24 horas. Elige tu hora:`);
+$('#copyLink').onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('#')[0]); toast('Enlace copiado'); } catch { toast(location.href); } };
+let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 3000); }
+
+/* ---------- Inicio ---------- */
+async function refresh() {
+  try { setData(await api.list()); }
+  catch (e) { console.error(e); $('#ahora').innerHTML = 'No se pudieron cargar los registros. Revisa tu conexión y recarga la página.'; }
+}
+(function init() {
+  document.title = `Rosario Perpetuo · ${CONFIG.NOMBRE}`;
+  $('#nombreDifunto').textContent = CONFIG.NOMBRE;
+  document.querySelectorAll('.nd').forEach(e => e.textContent = CONFIG.NOMBRE);
+  if (CONFIG.FOTO_URL) { $('#foto').src = CONFIG.FOTO_URL; $('#foto').alt = CONFIG.NOMBRE; $('#foto').hidden = false; }
+  $('#fechas').textContent = `Del ${fFecha(slotStart(0), false)} al ${fFecha(slotStart(TOTAL - 1), false)} · ${TOTAL} horas · ${CONFIG.CUPOS_POR_HORA} personas por hora`;
+  $('#tzNote').textContent = SAME_TZ ? `Horas en hora de ${CONFIG.ZONA_NOMBRE}.` : `Horas en hora de ${CONFIG.ZONA_NOMBRE}. Puedes verlas también en tu hora local.`;
+  $('#tzSeg').hidden = SAME_TZ;
+  $('#demoBanner').hidden = !!CONFIG.API_URL;
+  if (!CONFIG.API_URL && !IS_LOCAL) $('#demoBanner').textContent = 'Página en preparación: las inscripciones todavía no se están guardando. Vuelve pronto.';
+  const c = currentSlot(); if (c >= 0 && c < TOTAL) state.day = Math.floor(c / 24);
+  fillPaises(); buildRing();
+  setData([]); refresh();
+  setInterval(refresh, CONFIG.REFRESCAR_SEG * 1000);
+  setInterval(() => { renderNow(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+})();
+</script>
+</body>
+</html>
