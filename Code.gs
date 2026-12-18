@@ -1,7 +1,9 @@
 /**
+ * @OnlyCurrentDoc
  * Backend del Rosario Perpetuo — Google Apps Script
- * Guarda las inscripciones en esta Hoja de cálculo y las entrega a la página web.
- * Pega este código en: Extensiones > Apps Script (ver INSTRUCCIONES.md).
+ * Guarda las inscripciones en ESTA Hoja de cálculo y las entrega a la página web.
+ * Pégalo desde la Hoja: Extensiones > Apps Script (ver INSTRUCCIONES.md).
+ * Solo pide acceso a esta Hoja (permiso no sensible).
  */
 const HOJA = 'Inscritos';
 const CUPOS_POR_HORA = 2;    // debe coincidir con CONFIG.CUPOS_POR_HORA de index.html
@@ -39,21 +41,10 @@ function limpio_(s, max) {
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
-function geocodificar_(ciudad, pais) {
-  const clave = ('geo|' + ciudad + '|' + pais).toLowerCase().slice(0, 240);
-  const cache = CacheService.getScriptCache();
-  const enCache = cache.get(clave);
-  if (enCache) return JSON.parse(enCache);
-  let res = { lat: '', lng: '' };
-  try {
-    const r = Maps.newGeocoder().setLanguage('es').setRegion(pais.toLowerCase()).geocode(ciudad + ', ' + pais);
-    if (r.status === 'OK' && r.results.length) {
-      const loc = r.results[0].geometry.location;
-      res = { lat: loc.lat, lng: loc.lng };
-    }
-  } catch (e) { console.warn(e); }
-  cache.put(clave, JSON.stringify(res), 21600);
-  return res;
+// Coordenadas calculadas por la página (OpenStreetMap); se validan aquí
+function coord_(v, lim) {
+  const n = Number(v);
+  return v !== null && v !== '' && isFinite(n) && Math.abs(n) <= lim ? Math.round(n * 10000) / 10000 : '';
 }
 
 function doGet() {
@@ -71,8 +62,6 @@ function doPost(e) {
   if (!nombre || !ciudad || pais.length !== 2) return json_({ ok: false, error: 'Completa nombre, ciudad y país.' });
   if (!Number.isInteger(slot) || slot < 0 || slot >= TOTAL_HORAS) return json_({ ok: false, error: 'Horario inválido.' });
 
-  const geo = geocodificar_(ciudad, pais);   // fuera del bloqueo: puede tardar
-
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) return json_({ ok: false, error: 'Mucha gente inscribiéndose a la vez. Intenta de nuevo.' });
   try {
@@ -81,7 +70,7 @@ function doPost(e) {
     if (enHora.length >= CUPOS_POR_HORA) return json_({ ok: false, error: 'Esa hora se acaba de llenar. Elige otra, por favor.', inscritos: actuales });
     if (enHora.some(x => x.nombre.toLowerCase() === nombre.toLowerCase())) return json_({ ok: false, error: 'Ya estás inscrito en esa hora.', inscritos: actuales });
 
-    hoja_().appendRow([new Date(), slot, Math.floor(slot / 24) + 1, limpio_(d.hora, 80), nombre, ciudad, pais, geo.lat, geo.lng]);
+    hoja_().appendRow([new Date(), slot, Math.floor(slot / 24) + 1, limpio_(d.hora, 80), nombre, ciudad, pais, coord_(d.lat, 90), coord_(d.lng, 180)]);
     SpreadsheetApp.flush();
     return json_({ ok: true, inscritos: leer_() });
   } finally {
@@ -89,8 +78,7 @@ function doPost(e) {
   }
 }
 
-/** Ejecuta esto una vez desde el editor para crear la hoja y autorizar los permisos. */
+/** Ejecuta esto una vez desde el editor para crear la pestaña "Inscritos" y autorizar. */
 function configurar() {
   hoja_();
-  console.log(geocodificar_('Medellín', 'CO'));
 }

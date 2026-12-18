@@ -331,7 +331,7 @@
 const CONFIG = {
   // URL de la aplicación web de Google Apps Script (ver INSTRUCCIONES.md).
   // Déjala vacía para probar en "modo demostración".
-  API_URL: '',
+  API_URL: 'https://script.google.com/macros/s/AKfycbwx4XCpb5CPHmiHsWlVbY5QPa09pgS3oTo_CL7HTRbp8xX6MEpMh7PmkGU3gOHDVCGpvg/exec',
   NOMBRE: 'Wilson Tamayo',
   FECHA_INICIO: '2026-12-21',   // Día 1 empieza a las 12:00 a. m. (hora de referencia)
   DIAS: 9,
@@ -403,15 +403,22 @@ const demo = {
   async register(p) {
     const d = this.list();
     if (d.filter(x => x.slot === p.slot).length >= CONFIG.CUPOS_POR_HORA) throw new Error('Esa hora ya se llenó. Elige otra, por favor.');
-    let lat = null, lng = null;
-    try {
-      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&city=${encodeURIComponent(p.ciudad)}&countrycodes=${p.pais}`);
-      const j = await r.json(); if (j[0]) { lat = +j[0].lat; lng = +j[0].lon; }
-    } catch {}
-    d.push({ ...p, lat, lng }); store.set(DEMO_KEY, JSON.stringify(d));
+    d.push({ ...p }); store.set(DEMO_KEY, JSON.stringify(d));
     return d;
   }
 };
+// Ubica la ciudad en el mapa (OpenStreetMap). Reutiliza coordenadas ya conocidas.
+async function geocode(ciudad, pais) {
+  const k = (ciudad + '|' + pais).toLowerCase();
+  const prev = state.inscritos.find(x => (x.ciudad + '|' + x.pais).toLowerCase() === k && x.lat != null);
+  if (prev) return { lat: prev.lat, lng: prev.lng };
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=es&countrycodes=${pais.toLowerCase()}&q=${encodeURIComponent(ciudad)}`);
+    const j = await r.json();
+    if (j[0]) return { lat: +(+j[0].lat).toFixed(4), lng: +(+j[0].lon).toFixed(4) };
+  } catch {}
+  return { lat: null, lng: null };
+}
 const api = {
   async list() {
     if (!CONFIG.API_URL) return demo.list();
@@ -420,6 +427,7 @@ const api = {
     return j.inscritos;
   },
   async register(p) {
+    Object.assign(p, await geocode(p.ciudad, p.pais));
     if (!CONFIG.API_URL) return demo.register(p);
     const r = await fetch(CONFIG.API_URL, { method: 'POST', body: JSON.stringify(p) });
     const j = await r.json(); if (!j.ok) throw new Error(j.error || 'No se pudo registrar');
