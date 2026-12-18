@@ -29,7 +29,6 @@
   button{font:inherit;cursor:pointer}
   .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 
-  #demoBanner{background:#3b2f12;color:var(--gold2);text-align:center;padding:8px 14px;font-size:13px}
 
   /* HERO */
   .hero{position:relative;overflow:hidden;background:
@@ -193,7 +192,6 @@
 </head>
 <body>
 
-<div id="demoBanner" hidden>Modo demostración: los registros se guardan solo en este navegador. Configura <code>API_URL</code> para guardarlos en Google Sheets.</div>
 
 <header class="hero">
   <div class="hero-inner">
@@ -330,7 +328,6 @@
    ===================================================================== */
 const CONFIG = {
   // URL de la aplicación web de Google Apps Script (ver INSTRUCCIONES.md).
-  // Déjala vacía para probar en "modo demostración".
   API_URL: 'https://script.google.com/macros/s/AKfycbwx4XCpb5CPHmiHsWlVbY5QPa09pgS3oTo_CL7HTRbp8xX6MEpMh7PmkGU3gOHDVCGpvg/exec',
   NOMBRE: 'Wilson Tamayo',
   FECHA_INICIO: '2026-12-21',   // Día 1 empieza a las 12:00 a. m. (hora de referencia)
@@ -374,38 +371,11 @@ const regionNames = new Intl.DisplayNames(['es'], { type: 'region' });
 const paisNombre = cc => { try { return regionNames.of(cc) } catch { return cc } };
 const flag = cc => cc ? `<img class="flag" src="https://flagcdn.com/w40/${esc(cc.toLowerCase())}.png" alt="${esc(paisNombre(cc))}" loading="lazy">` : '';
 
-/* ---------- API (Google Apps Script) o modo demo ---------- */
+/* ---------- API (Google Apps Script) ---------- */
 const mem = {};
 const store = {
   get(k) { try { return localStorage.getItem(k) } catch { return mem[k] ?? null } },
   set(k, v) { try { localStorage.setItem(k, v) } catch { mem[k] = v } },
-};
-const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:';
-const DEMO_KEY = 'rosario-demo-v1';
-const demo = {
-  seed() {
-    const s = [
-      ['María Restrepo','Medellín','CO',6.2442,-75.5812,0],['Juan Carlos Gómez','Bogotá','CO',4.711,-74.0721,0],
-      ['Luz Elena Tamayo','Medellín','CO',6.2442,-75.5812,1],['Andrés Ospina','Envigado','CO',6.1759,-75.5917,2],
-      ['Ana Sofía Ruiz','Madrid','ES',40.4168,-3.7038,3],['Carlos Mejía','Miami','US',25.7617,-80.1918,5],
-      ['Paola Zuluaga','Quito','EC',-0.1807,-78.4678,6],['Rosa Valencia','Lima','PE',-12.0464,-77.0428,8],
-      ['Diego Hernández','Ciudad de México','MX',19.4326,-99.1332,9],['Gloria Cardona','Cali','CO',3.4516,-76.532,12],
-      ['Fernando Arango','Santiago','CL',-33.4489,-70.6693,20],['Beatriz Londoño','Nueva York','US',40.7128,-74.006,24],
-      ['Teresa Gil','Roma','IT',41.9028,12.4964,30],['Jorge Tamayo','Itagüí','CO',6.1846,-75.5991,48],
-    ];
-    return s.map(([nombre, ciudad, pais, lat, lng, slot]) => ({ nombre, ciudad, pais, lat, lng, slot }));
-  },
-  list() {
-    let d = JSON.parse(store.get(DEMO_KEY) || 'null');
-    if (!d) { d = IS_LOCAL ? this.seed() : []; store.set(DEMO_KEY, JSON.stringify(d)); }
-    return d;
-  },
-  async register(p) {
-    const d = this.list();
-    if (d.filter(x => x.slot === p.slot).length >= CONFIG.CUPOS_POR_HORA) throw new Error('Esa hora ya se llenó. Elige otra, por favor.');
-    d.push({ ...p }); store.set(DEMO_KEY, JSON.stringify(d));
-    return d;
-  }
 };
 // Ubica la ciudad en el mapa (OpenStreetMap). Reutiliza coordenadas ya conocidas.
 async function geocode(ciudad, pais) {
@@ -421,14 +391,12 @@ async function geocode(ciudad, pais) {
 }
 const api = {
   async list() {
-    if (!CONFIG.API_URL) return demo.list();
     const r = await fetch(CONFIG.API_URL + '?t=' + Date.now());
     const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Error');
     return j.inscritos;
   },
   async register(p) {
     Object.assign(p, await geocode(p.ciudad, p.pais));
-    if (!CONFIG.API_URL) return demo.register(p);
     const r = await fetch(CONFIG.API_URL, { method: 'POST', body: JSON.stringify(p) });
     const j = await r.json(); if (!j.ok) throw new Error(j.error || 'No se pudo registrar');
     return j.inscritos;
@@ -718,8 +686,6 @@ async function refresh() {
   $('#fechas').textContent = `Del ${fFecha(slotStart(0), false)} al ${fFecha(slotStart(TOTAL - 1), false)} · ${TOTAL} horas · ${CONFIG.CUPOS_POR_HORA} personas por hora`;
   $('#tzNote').textContent = SAME_TZ ? `Horas en hora de ${CONFIG.ZONA_NOMBRE}.` : `Horas en hora de ${CONFIG.ZONA_NOMBRE}. Puedes verlas también en tu hora local.`;
   $('#tzSeg').hidden = SAME_TZ;
-  $('#demoBanner').hidden = !!CONFIG.API_URL;
-  if (!CONFIG.API_URL && !IS_LOCAL) $('#demoBanner').textContent = 'Página en preparación: las inscripciones todavía no se están guardando. Vuelve pronto.';
   const c = currentSlot(); if (c >= 0 && c < TOTAL) state.day = Math.floor(c / 24);
   fillPaises(); buildRing();
   setData([]); refresh();

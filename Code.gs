@@ -2,7 +2,7 @@
  * @OnlyCurrentDoc
  * Backend del Rosario Perpetuo — Google Apps Script
  * Guarda las inscripciones en ESTA Hoja de cálculo y las entrega a la página web.
- * Pégalo desde la Hoja: Extensiones > Apps Script (ver INSTRUCCIONES.md).
+ * Pégalo desde la Hoja: Extensiones > Apps Script (ver README.md).
  * Solo pide acceso a esta Hoja (permiso no sensible).
  */
 const HOJA = 'Inscritos';
