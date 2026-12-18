@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rosario Perpetuo · Wilson Tamayo · Misionera, Esposa y Madre</title>
-<meta name="description" content="Misionera, Esposa y Madre: Rosario perpetuo de 9 días por el alma de Wilson Tamayo, acompañando a Liliana Osa. Elige una hora y únete en oración desde cualquier lugar del mundo.">
+<meta name="description" content="Misionera, Esposa y Madre: Rosario perpetuo de 9 días por el alma de Wilson Tamayo, acompañando a Liliana Ossa. Elige una hora y únete en oración desde cualquier lugar del mundo.">
 <meta property="og:title" content="Rosario Perpetuo por Wilson Tamayo · Misionera, Esposa y Madre">
-<meta property="og:description" content="9 días · 24 horas · Acompañemos en oración a Liliana Osa. Elige tu hora.">
+<meta property="og:description" content="9 días · 24 horas · Acompañemos en oración a Liliana Ossa. Elige tu hora.">
 <meta property="og:image" content="assets/portada-mem.webp">
 <meta name="theme-color" content="#f8f4ee">
 <link rel="icon" href="assets/logo-mem.webp">
@@ -220,7 +220,7 @@
       <p class="dates" id="fechas"></p>
       <div class="dedica">
         <div class="tag">Acompañamos especialmente a</div>
-        <div class="nombre">Liliana Osa</div>
+        <div class="nombre">Liliana Ossa</div>
         <div class="rol">Misionera, Esposa y Madre</div>
         <p>En estos momentos de dolor la rodeamos con nuestro cariño y nuestra oración. Que la Virgen María la sostenga y la consuele.</p>
       </div>
@@ -309,7 +309,7 @@
   <button class="close-x" id="closeModal" aria-label="Cerrar">×</button>
   <div class="modal-body" id="formView">
     <h3>Me comprometo a rezar</h3>
-    <p class="sub">Reza el Santo Rosario por el alma de <span class="nd"></span>, acompañando a Liliana Osa, en la hora que elijas.</p>
+    <p class="sub">Reza el Santo Rosario por el alma de <span class="nd"></span>, acompañando a Liliana Ossa, en la hora que elijas.</p>
     <form id="form" autocomplete="on">
       <div class="field"><label for="fNombre">Tu nombre</label><input id="fNombre" name="nombre" required maxlength="60" placeholder="Nombre y apellido"></div>
       <div class="row2">
@@ -678,7 +678,7 @@ function showOk(p) {
   const title = `Rosario por el alma de ${CONFIG.NOMBRE}`;
   const det = `Rosario perpetuo · Día ${p.dia}. Mi hora de oración por el eterno descanso de ${CONFIG.NOMBRE}. ${location.href.split('#')[0]}`;
   $('#gcal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${icsDate(s)}/${icsDate(slotEnd(p.slot))}&details=${encodeURIComponent(det)}`;
-  $('#okShare').href = waLink(`Me comprometí a rezar el Rosario por el alma de ${CONFIG.NOMBRE}, acompañando a Liliana Osa (Día ${p.dia}, ${slotRange(p.slot, false)} hora ${CONFIG.ZONA_NOMBRE}). ¿Te unes? Hay horarios libres:`);
+  $('#okShare').href = waLink(`Me comprometí a rezar el Rosario por el alma de ${CONFIG.NOMBRE}, acompañando a Liliana Ossa (Día ${p.dia}, ${slotRange(p.slot, false)} hora ${CONFIG.ZONA_NOMBRE}). ¿Te unes? Hay horarios libres:`);
 }
 $('#ics').onclick = () => {
   const p = lastOk; if (!p) return;
@@ -694,7 +694,7 @@ $('#otraHora').onclick = () => { const i = nextFree(); modal.close(); if (i >= 0
 
 /* ---------- Compartir ---------- */
 const waLink = txt => `https://wa.me/?text=${encodeURIComponent(txt + ' ' + location.href.split('#')[0])}`;
-$('#shareWa').href = waLink(`🙏 Misionera, Esposa y Madre: Rosario perpetuo por el alma de ${CONFIG.NOMBRE}, acompañando a Liliana Osa. 9 días, 24 horas. Elige tu hora:`);
+$('#shareWa').href = waLink(`🙏 Misionera, Esposa y Madre: Rosario perpetuo por el alma de ${CONFIG.NOMBRE}, acompañando a Liliana Ossa. 9 días, 24 horas. Elige tu hora:`);
 $('#copyLink').onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('#')[0]); toast('Enlace copiado'); } catch { toast(location.href); } };
 let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 3000); }
 
