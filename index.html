@@ -3,205 +3,229 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rosario Perpetuo · Wilson Tamayo</title>
-<meta name="description" content="Novena de Rosario perpetuo por el eterno descanso de Wilson Tamayo. Elige una hora y únete en oración desde cualquier lugar del mundo.">
-<meta property="og:title" content="Rosario Perpetuo por Wilson Tamayo">
-<meta property="og:description" content="9 días · 24 horas · Elige tu hora y reza el Santo Rosario por su alma.">
+<title>Rosario Perpetuo · Wilson Tamayo · Misionera, Esposa y Madre</title>
+<meta name="description" content="Misionera, Esposa y Madre: Rosario perpetuo de 9 días por el alma de Wilson Tamayo, acompañando a Liliana Osa. Elige una hora y únete en oración desde cualquier lugar del mundo.">
+<meta property="og:title" content="Rosario Perpetuo por Wilson Tamayo · Misionera, Esposa y Madre">
+<meta property="og:description" content="9 días · 24 horas · Acompañemos en oración a Liliana Osa. Elige tu hora.">
+<meta property="og:image" content="assets/portada-mem.webp">
+<meta name="theme-color" content="#f8f4ee">
+<link rel="icon" href="assets/logo-mem.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{
-    --bg:#0d1424; --bg2:#121b30; --card:#17223b; --card2:#1d2a48; --line:#2a3858;
-    --gold:#d8b45a; --gold2:#f0d78c; --goldsoft:rgba(216,180,90,.16);
-    --text:#f4efe3; --muted:#a8b1c7; --dim:#6d7892;
-    --empty:#2b3756; --partial:#8a7340; --full:#d8b45a; --past:#1a2238;
-    --danger:#e57373; --ok:#7fc8a9;
-    --radius:16px;
+    --bg:#f8f4ee; --bg2:#f4ede8; --card:#fffdfb; --card2:#fbf4f7; --line:#ebdfe5;
+    --accent:#7d6a9e; --accent2:#a48fc2; --accentsoft:rgba(125,106,158,.10);
+    --rose:#e7b7bb; --mauve:#cfa3c4; --teal:#8fc7c7;
+    --text:#4a3e57; --muted:#857a90; --dim:#b2a8b8;
+    --empty:#efe7f0; --partial:#e8b9cc; --full:#8f7bb0;
+    --danger:#c4566b; --radius:18px;
+    --shadow:0 10px 30px rgba(125,106,158,.10);
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55}
-  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.3px;margin:0}
-  a{color:var(--gold2)}
+  body{margin:0;color:var(--text);font-family:Nunito,system-ui,sans-serif;font-size:15.5px;line-height:1.6;
+    background:
+      radial-gradient(900px 500px at 100% 0%, rgba(231,183,187,.22), transparent 60%),
+      radial-gradient(800px 500px at 0% 30%, rgba(143,199,199,.14), transparent 60%),
+      radial-gradient(900px 600px at 100% 80%, rgba(164,143,194,.14), transparent 60%),
+      var(--bg)}
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.2px;margin:0;color:var(--text)}
+  .script{font-family:Allura,cursive;font-weight:400;letter-spacing:0}
+  a{color:var(--accent)}
   button{font:inherit;cursor:pointer}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 
+  /* BANNER DE MARCA */
+  .brand{max-width:1180px;margin:0 auto;padding:22px 20px 0}
+  .brand img{display:block;width:100%;height:auto;max-height:380px;object-fit:cover;object-position:center 45%;border-radius:24px;box-shadow:var(--shadow)}
 
   /* HERO */
-  .hero{position:relative;overflow:hidden;background:
-      radial-gradient(1000px 500px at 80% 10%, rgba(216,180,90,.13), transparent 60%),
-      radial-gradient(700px 400px at 0% 100%, rgba(80,110,180,.18), transparent 60%),
-      linear-gradient(180deg,#0b1120,#0d1424);border-bottom:1px solid var(--line)}
-  .hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:56px 20px 48px;max-width:1180px;margin:0 auto}
-  .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:600;margin:0 0 14px}
-  .hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05}
-  .hero h1 span{color:var(--gold2);font-style:italic}
+  .hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:40px 20px 30px;max-width:1180px;margin:0 auto}
+  .eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:700;margin:0 0 10px}
+  .hero h1{font-size:clamp(34px,5vw,56px);line-height:1.05}
+  .hero h1 .script{display:block;font-size:1.45em;line-height:1;color:var(--accent);margin-top:4px}
   .dates{color:var(--muted);margin:14px 0 0;font-size:15px}
-  .photo{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin-bottom:16px;display:block}
-  blockquote{margin:22px 0;padding:14px 18px;border-left:3px solid var(--gold);background:var(--goldsoft);border-radius:0 12px 12px 0;font-family:"Cormorant Garamond",serif;font-size:21px;font-style:italic;color:#f7ecd0}
+  .photo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px var(--mauve);margin-bottom:16px;display:block}
+  .dedica{position:relative;margin:22px 0;padding:18px 20px 16px;background:linear-gradient(135deg,#fff 0%,#fbf1f4 100%);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .dedica .tag{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);font-weight:700}
+  .dedica .nombre{font-family:Allura,cursive;font-size:44px;line-height:1.05;color:var(--accent);margin:2px 0}
+  .dedica .rol{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:#b78aa8}
+  .dedica p{margin:8px 0 0;color:var(--muted);font-size:14.5px}
+  blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--mauve);background:var(--accentsoft);border-radius:0 14px 14px 0;font-family:"Cormorant Garamond",serif;font-size:21px;font-style:italic;color:#5d4f6d}
   .lead{color:var(--muted);max-width:560px;margin:0 0 22px}
   .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{border:0;border-radius:999px;padding:12px 22px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s, box-shadow .15s, background .15s}
+  .btn{border:0;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s, box-shadow .15s, background .15s}
   .btn:hover{transform:translateY(-1px)}
-  .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1f05;box-shadow:0 6px 24px rgba(216,180,90,.25)}
-  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-  .btn.ghost:hover{border-color:var(--gold)}
+  .btn.gold{background:linear-gradient(135deg,var(--accent) 0%,var(--mauve) 100%);color:#fff;box-shadow:0 8px 24px rgba(125,106,158,.28)}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--accent2)}
   .btn.small{padding:8px 14px;font-size:13px}
-  .now-box{margin-top:26px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(23,34,59,.6);font-size:14px;max-width:560px}
-  .now-box .pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-right:8px;box-shadow:0 0 0 0 rgba(216,180,90,.7);animation:pulse 1.8s infinite}
-  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(216,180,90,0)}100%{box-shadow:0 0 0 0 rgba(216,180,90,0)}}
+  .now-box{margin-top:24px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:14px;max-width:560px;box-shadow:var(--shadow)}
+  .now-box .pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--teal);margin-right:8px;box-shadow:0 0 0 0 rgba(143,199,199,.8);animation:pulse 1.8s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(143,199,199,0)}100%{box-shadow:0 0 0 0 rgba(143,199,199,0)}}
 
   .ring-wrap{position:relative;width:100%;max-width:400px;aspect-ratio:1;margin:0 auto}
-  .ring-wrap svg{width:100%;height:100%}
+  .ring-wrap::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.6) 60%,transparent 72%)}
+  .ring-wrap svg{position:relative;width:100%;height:100%}
   .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
-  .ring-center strong{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:1;color:var(--gold2)}
+  .ring-center strong{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:1;color:var(--accent)}
   .ring-center span{color:var(--muted);font-size:13px;max-width:150px}
-  .ring-center .cross{font-size:26px;color:var(--gold);margin-bottom:6px}
-  .bead{fill:#3d4d74;transition:fill .4s}
-  .bead.partial{fill:var(--partial)} .bead.full{fill:var(--full)} .bead.now{fill:#fff}
+  .ring-center .cross{font-size:26px;color:var(--mauve);margin-bottom:6px}
+  .bead{fill:#d9cbe0;transition:fill .4s}
+  .bead.partial{fill:var(--partial)} .bead.full{fill:var(--full)} .bead.now{fill:var(--teal)}
 
   /* STATS */
-  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:1180px;margin:-1px auto 0;padding:24px 20px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:center}
-  .stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold2);line-height:1.1}
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:1180px;margin:0 auto;padding:18px 20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--accent);line-height:1.1}
   .stat span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
   .progress{max-width:1180px;margin:0 auto;padding:0 20px}
   .bar{height:10px;border-radius:99px;background:var(--empty);overflow:hidden}
-  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .8s}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--mauve),var(--accent));transition:width .8s}
 
-  section.block{max-width:1180px;margin:0 auto;padding:44px 20px 10px}
+  section.block{max-width:1180px;margin:0 auto;padding:46px 20px 10px}
   .sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-  .sec-head h2{font-size:36px}
+  .sec-head h2{font-size:38px}
+  .sec-head h2 .script{color:var(--accent);font-size:1.2em}
   .sec-head p{color:var(--muted);margin:4px 0 0}
   .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .toggle{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
-  .toggle input{accent-color:var(--gold)}
-  .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .toggle{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
+  .toggle input{accent-color:var(--accent)}
+  .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
   .seg button{background:none;border:0;color:var(--muted);padding:6px 12px;border-radius:999px;font-size:13px}
-  .seg button.on{background:var(--gold);color:#2a1f05;font-weight:600}
+  .seg button.on{background:var(--accent);color:#fff;font-weight:700}
 
   /* HEATMAP */
-  .heat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto}
+  .heat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;box-shadow:var(--shadow)}
   .heat{display:grid;grid-template-columns:64px repeat(24,minmax(16px,1fr));gap:4px;min-width:620px}
   .heat .hh{font-size:10px;color:var(--dim);text-align:center}
   .heat .dl{font-size:12px;color:var(--muted);display:flex;align-items:center;cursor:pointer;white-space:nowrap}
-  .heat .dl.on{color:var(--gold2);font-weight:600}
-  .cell{aspect-ratio:1;border-radius:4px;background:var(--empty);border:0;padding:0;transition:transform .1s}
-  .cell:hover{transform:scale(1.25);outline:1px solid var(--gold2)}
+  .heat .dl.on{color:var(--accent);font-weight:700}
+  .cell{aspect-ratio:1;border-radius:5px;background:var(--empty);border:0;padding:0;transition:transform .1s}
+  .cell:hover{transform:scale(1.25);outline:1px solid var(--accent2)}
   .cell.partial{background:var(--partial)} .cell.full{background:var(--full)}
   .cell.past{opacity:.35}
-  .cell.now{outline:2px solid #fff;outline-offset:1px}
+  .cell.now{outline:2px solid var(--teal);outline-offset:1px}
   .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
 
   /* DAY TABS & SLOTS */
   .day-tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 14px;scrollbar-width:thin}
-  .day-tab{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:10px 14px;text-align:left;min-width:118px}
+  .day-tab{flex:0 0 auto;background:#fff;border:1px solid var(--line);color:var(--text);border-radius:16px;padding:10px 14px;text-align:left;min-width:118px}
   .day-tab small{display:block;color:var(--muted);font-size:11px}
   .day-tab .mini{height:4px;border-radius:9px;background:var(--empty);margin-top:8px;overflow:hidden}
-  .day-tab .mini i{display:block;height:100%;background:var(--gold)}
-  .day-tab.on{border-color:var(--gold);background:var(--card2);box-shadow:0 0 0 1px var(--gold) inset}
-  .day-title{font-family:"Cormorant Garamond",serif;font-size:24px;margin:4px 0 12px;color:var(--gold2)}
+  .day-tab .mini i{display:block;height:100%;background:var(--mauve)}
+  .day-tab.on{border-color:var(--accent);background:var(--card2);box-shadow:0 0 0 1px var(--accent) inset}
+  .day-title{font-family:"Cormorant Garamond",serif;font-size:26px;margin:4px 0 12px;color:var(--accent)}
   .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-  .slot{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--empty);border-radius:14px;padding:12px 14px;transition:box-shadow .3s}
+  .slot{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--empty);border-radius:16px;padding:12px 14px;transition:box-shadow .3s}
   .slot.partial{border-left-color:var(--partial)} .slot.full{border-left-color:var(--full)}
   .slot.past{opacity:.5}
-  .slot.now{box-shadow:0 0 0 2px #fff inset}
+  .slot.now{box-shadow:0 0 0 2px var(--teal) inset}
   .slot.flash{animation:flash 1.6s}
-  @keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--gold2),0 0 30px rgba(216,180,90,.5)}}
+  @keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--mauve),0 0 30px rgba(207,163,196,.6)}}
   .slot-time{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
   .slot-time b{font-size:15px}
   .slot-time small{color:var(--muted);font-size:11px;text-align:right}
-  .badge{font-size:10px;text-transform:uppercase;letter-spacing:1px;background:#fff;color:#111;border-radius:99px;padding:2px 8px;font-weight:700}
+  .badge{font-size:10px;text-transform:uppercase;letter-spacing:1px;background:var(--teal);color:#fff;border-radius:99px;padding:2px 8px;font-weight:700}
   .cupos{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-  .cupo{display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:10px;padding:7px 10px;font-size:14px;min-height:38px}
+  .cupo{display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:12px;padding:7px 10px;font-size:14px;min-height:38px}
   .cupo .who{flex:1;min-width:0}
-  .cupo .who b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cupo .who b{font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cupo .who span{color:var(--muted);font-size:12px}
   .flag{width:22px;height:16px;border-radius:2px;object-fit:cover;flex:0 0 auto;background:var(--line)}
-  .cupo.free{border:1px dashed var(--line);background:transparent;padding:0}
-  .cupo.free button{width:100%;background:none;border:0;color:var(--gold2);padding:9px 10px;text-align:left;font-weight:500;border-radius:10px}
-  .cupo.free button:hover{background:var(--goldsoft)}
+  .cupo.free{border:1px dashed #dccbd8;background:transparent;padding:0}
+  .cupo.free button{width:100%;background:none;border:0;color:var(--accent);padding:9px 10px;text-align:left;font-weight:600;border-radius:12px}
+  .cupo.free button:hover{background:var(--accentsoft)}
   .cupo.free.disabled{color:var(--dim);padding:9px 10px;font-size:13px}
   .empty-msg{color:var(--muted);padding:30px;text-align:center;grid-column:1/-1}
 
   /* MAP */
-  #map .leaflet-tile-pane{filter:invert(1) hue-rotate(200deg) brightness(.9) contrast(.85) saturate(.6)}
-  #map{height:460px;border-radius:var(--radius);border:1px solid var(--line);background:#0b1020}
-  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#17223b;color:var(--text)}
-  .leaflet-popup-content{font-family:Inter,sans-serif;font-size:13px}
-  .leaflet-popup-content b{color:var(--gold2)}
-  .leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+  #map .leaflet-tile-pane{filter:saturate(.45) sepia(.12) brightness(1.03)}
+  #map{height:460px;border-radius:var(--radius);border:1px solid var(--line);background:#f1ecee;box-shadow:var(--shadow)}
+  .leaflet-popup-content{font-family:Nunito,sans-serif;font-size:13px;color:var(--text)}
+  .leaflet-popup-content b{color:var(--accent)}
   .countries{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;font-size:13px}
-  .chip b{color:var(--gold2)}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;font-size:13px}
+  .chip b{color:var(--accent)}
 
   /* WALL */
-  .search{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 16px;min-width:240px;font:inherit}
+  .search{background:#fff;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 16px;min-width:240px;font:inherit}
   .wall{columns:3 280px;column-gap:14px}
-  .country-group{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px}
+  .country-group{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
   .country-group h3{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
-  .country-group h3 small{font-family:Inter;font-size:12px;color:var(--muted);margin-left:auto}
+  .country-group h3 small{font-family:Nunito;font-size:12px;color:var(--muted);margin-left:auto}
   .person{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
   .person:first-of-type{border-top:0}
   .person span{color:var(--muted);font-size:12px;text-align:right}
 
-  footer{border-top:1px solid var(--line);margin-top:50px;padding:34px 20px 50px;text-align:center;color:var(--muted)}
+  footer{margin-top:56px;padding:34px 20px 50px;text-align:center;color:var(--muted);border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(231,183,187,.12))}
+  footer .logo{width:min(280px,72%);height:auto;margin:0 auto 10px;display:block}
   footer .cta{justify-content:center;margin:14px 0}
-  footer p{font-family:"Cormorant Garamond",serif;font-size:20px;font-style:italic;color:#e9dfc3}
+  footer p{font-family:"Cormorant Garamond",serif;font-size:21px;font-style:italic;color:#6a5a7a;margin:6px 0}
 
   /* MODAL */
-  dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--text);padding:0;width:min(520px,94vw);box-shadow:0 30px 80px rgba(0,0,0,.6)}
-  dialog::backdrop{background:rgba(5,8,16,.75);backdrop-filter:blur(3px)}
+  dialog{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);padding:0;width:min(520px,94vw);box-shadow:0 30px 80px rgba(74,62,87,.25)}
+  dialog::backdrop{background:rgba(74,62,87,.35);backdrop-filter:blur(3px)}
   .modal-body{padding:24px}
-  .modal-body h3{font-size:30px;margin-bottom:4px}
+  .modal-body h3{font-size:30px;margin-bottom:4px;padding-right:28px}
   .modal-body .sub{color:var(--muted);margin:0 0 18px;font-size:14px}
   .field{display:grid;gap:6px;margin-bottom:14px}
-  .field label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-  .field input,.field select{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;font:inherit;width:100%}
-  .field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:transparent}
+  .field label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+  .field input,.field select{background:#fff;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;font:inherit;width:100%}
+  .field input:focus,.field select:focus{outline:2px solid var(--accent2);border-color:transparent}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .hp{position:absolute;left:-9999px}
   .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
   .err{color:var(--danger);font-size:13px;min-height:18px}
   .success{text-align:center}
-  .success .big{font-size:46px;color:var(--gold)}
-  .success .when{background:var(--bg2);border-radius:12px;padding:12px;margin:14px 0;font-size:15px}
+  .success .big{font-size:46px;color:var(--mauve)}
+  .success .when{background:var(--bg2);border-radius:14px;padding:12px;margin:14px 0;font-size:15px}
   .success .cta{justify-content:center}
   .close-x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--muted);font-size:24px}
 
-  #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--card2);border:1px solid var(--gold);color:var(--text);padding:12px 18px;border-radius:12px;transition:transform .3s;z-index:2000;max-width:90vw}
+  #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:#fff;border:1px solid var(--accent2);color:var(--text);padding:12px 18px;border-radius:14px;transition:transform .3s;z-index:2000;max-width:90vw;box-shadow:var(--shadow)}
   #toast.show{transform:translateX(-50%) translateY(0)}
   .loading{color:var(--muted);font-size:13px}
 
   @media (max-width:900px){
-    .hero-inner{grid-template-columns:1fr;padding-top:36px}
+    .hero-inner{grid-template-columns:1fr;padding-top:26px}
     .ring-wrap{max-width:300px}
     .stats{grid-template-columns:repeat(3,1fr)}
   }
   @media (max-width:520px){
+    .brand{padding:12px 12px 0}
+    .brand img{border-radius:16px}
     .stats{grid-template-columns:repeat(2,1fr)}
     .row2{grid-template-columns:1fr}
     #map{height:340px}
-    .sec-head h2{font-size:30px}
+    .sec-head h2{font-size:31px}
+    .dedica .nombre{font-size:38px}
   }
 </style>
 </head>
 <body>
 
+<div class="brand"><img src="assets/portada-mem.webp" alt="Misionera, Esposa y Madre" width="1280" height="720"></div>
 
 <header class="hero">
   <div class="hero-inner">
     <div>
       <img id="foto" class="photo" alt="" hidden>
-      <p class="eyebrow">Novena · Rosario perpetuo · 24 horas</p>
-      <h1>Por el eterno descanso de <span id="nombreDifunto">Wilson Tamayo</span></h1>
+      <p class="eyebrow">Misionera, Esposa y Madre · Rosario perpetuo</p>
+      <h1>Nueve días de oración por el alma de <span class="script" id="nombreDifunto">Wilson Tamayo</span></h1>
       <p class="dates" id="fechas"></p>
+      <div class="dedica">
+        <div class="tag">Acompañamos especialmente a</div>
+        <div class="nombre">Liliana Osa</div>
+        <div class="rol">Misionera, Esposa y Madre</div>
+        <p>En estos momentos de dolor la rodeamos con nuestro cariño y nuestra oración. Que la Virgen María la sostenga y la consuele.</p>
+      </div>
       <blockquote>Dale, Señor, el descanso eterno, y brille para él la luz perpetua. Descanse en paz. Amén.</blockquote>
-      <p class="lead">Durante nueve días, sin interrupción, ofrezcamos el Santo Rosario por su alma. Elige una hora libre, escribe tu nombre y únete a esta cadena de oración desde cualquier lugar del mundo.</p>
+      <p class="lead">Durante nueve días, las 24 horas, ofrezcamos sin interrupción el Santo Rosario. Elige una hora libre, escribe tu nombre y únete a esta cadena de oración desde cualquier lugar del mundo.</p>
       <div class="cta">
         <button class="btn gold" id="btnNext">✦ Tomar el próximo horario libre</button>
         <a class="btn ghost" href="#horarios">Ver todos los horarios</a>
@@ -221,7 +245,7 @@
 <section class="block" id="horarios">
   <div class="sec-head">
     <div>
-      <h2>Horarios de oración</h2>
+      <h2>Horarios de <span class="script">oración</span></h2>
       <p id="tzNote"></p>
     </div>
     <div class="controls">
@@ -239,7 +263,7 @@
       <span><i style="background:var(--empty)"></i>Vacío</span>
       <span><i style="background:var(--partial)"></i>Con cupo</span>
       <span><i style="background:var(--full)"></i>Completo</span>
-      <span><i style="background:transparent;outline:2px solid #fff"></i>Ahora</span>
+      <span><i style="background:transparent;outline:2px solid var(--teal)"></i>Ahora</span>
       <span>Toca un cuadro para ir a esa hora</span>
     </div>
   </div>
@@ -252,8 +276,8 @@
 <section class="block" id="mapa">
   <div class="sec-head">
     <div>
-      <h2>Una red de oración por el mundo</h2>
-      <p>Desde estos lugares hay personas comprometidas con el Rosario.</p>
+      <h2>Una red de <span class="script">oración</span> por el mundo</h2>
+      <p>Desde estos lugares hay personas acompañando a Liliana y a su familia.</p>
     </div>
   </div>
   <div id="map"></div>
@@ -263,7 +287,7 @@
 <section class="block" id="muro">
   <div class="sec-head">
     <div>
-      <h2>Quienes se han comprometido</h2>
+      <h2>Quienes se han <span class="script">comprometido</span></h2>
       <p id="muroSub"></p>
     </div>
     <input class="search" id="buscar" type="search" placeholder="Buscar nombre o ciudad…">
@@ -272,6 +296,7 @@
 </section>
 
 <footer>
+  <img class="logo" src="assets/logo-mem.webp" alt="Misionera, Esposa y Madre" width="1000" height="551">
   <p>«Bienaventurados los que lloran, porque ellos serán consolados.» (Mt 5,4)</p>
   <div class="cta">
     <a class="btn gold small" id="shareWa" target="_blank" rel="noopener">Compartir por WhatsApp</a>
@@ -284,7 +309,7 @@
   <button class="close-x" id="closeModal" aria-label="Cerrar">×</button>
   <div class="modal-body" id="formView">
     <h3>Me comprometo a rezar</h3>
-    <p class="sub">Reza el Santo Rosario por el alma de <span class="nd"></span> en la hora que elijas.</p>
+    <p class="sub">Reza el Santo Rosario por el alma de <span class="nd"></span>, acompañando a Liliana Osa, en la hora que elijas.</p>
     <form id="form" autocomplete="on">
       <div class="field"><label for="fNombre">Tu nombre</label><input id="fNombre" name="nombre" required maxlength="60" placeholder="Nombre y apellido"></div>
       <div class="row2">
@@ -327,7 +352,7 @@
    CONFIGURACIÓN — cambia solo esto
    ===================================================================== */
 const CONFIG = {
-  // URL de la aplicación web de Google Apps Script (ver INSTRUCCIONES.md).
+  // URL de la aplicación web de Google Apps Script (ver README.md).
   API_URL: 'https://script.google.com/macros/s/AKfycbwx4XCpb5CPHmiHsWlVbY5QPa09pgS3oTo_CL7HTRbp8xX6MEpMh7PmkGU3gOHDVCGpvg/exec',
   NOMBRE: 'Wilson Tamayo',
   FECHA_INICIO: '2026-12-21',   // Día 1 empieza a las 12:00 a. m. (hora de referencia)
@@ -419,7 +444,7 @@ function renderAll() { renderRing(); renderStats(); renderNow(); renderHeat(); r
 let beads = [];
 function buildRing() {
   const svg = $('#ring'), cx = 200, cy = 200, R = 176, gap = 3, units = TOTAL + CONFIG.DIAS * gap;
-  let html = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(216,180,90,.12)" stroke-width="1"/>`;
+  let html = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(164,143,194,.25)" stroke-width="1"/>`;
   for (let i = 0; i < TOTAL; i++) {
     const u = i + Math.floor(i / 24) * gap + gap / 2, a = (u / units) * 2 * Math.PI - Math.PI / 2;
     const big = i % 24 === 0;
@@ -517,7 +542,7 @@ function renderMap() {
   const pts = [];
   Object.values(groups).filter(g => g.lat != null).forEach(g => {
     const names = [...new Set(g.gente.map(x => x.nombre))];
-    const m = L.circleMarker([g.lat, g.lng], { radius: 6 + Math.sqrt(g.gente.length) * 3, color: '#f0d78c', weight: 1.5, fillColor: '#d8b45a', fillOpacity: .75 })
+    const m = L.circleMarker([g.lat, g.lng], { radius: 6 + Math.sqrt(g.gente.length) * 3, color: '#7d6a9e', weight: 1.5, fillColor: '#cfa3c4', fillOpacity: .8 })
       .bindPopup(`<b>${esc(g.ciudad)}, ${esc(paisNombre(g.pais))}</b><br>${g.gente.length} hora(s) de oración<br><br>${names.map(esc).join('<br>')}`);
     layer.addLayer(m); pts.push([g.lat, g.lng]);
   });
@@ -653,7 +678,7 @@ function showOk(p) {
   const title = `Rosario por el alma de ${CONFIG.NOMBRE}`;
   const det = `Rosario perpetuo · Día ${p.dia}. Mi hora de oración por el eterno descanso de ${CONFIG.NOMBRE}. ${location.href.split('#')[0]}`;
   $('#gcal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${icsDate(s)}/${icsDate(slotEnd(p.slot))}&details=${encodeURIComponent(det)}`;
-  $('#okShare').href = waLink(`Me comprometí a rezar el Rosario por el alma de ${CONFIG.NOMBRE} (Día ${p.dia}, ${slotRange(p.slot, false)} hora ${CONFIG.ZONA_NOMBRE}). ¿Te unes? Hay horarios libres:`);
+  $('#okShare').href = waLink(`Me comprometí a rezar el Rosario por el alma de ${CONFIG.NOMBRE}, acompañando a Liliana Osa (Día ${p.dia}, ${slotRange(p.slot, false)} hora ${CONFIG.ZONA_NOMBRE}). ¿Te unes? Hay horarios libres:`);
 }
 $('#ics').onclick = () => {
   const p = lastOk; if (!p) return;
@@ -669,7 +694,7 @@ $('#otraHora').onclick = () => { const i = nextFree(); modal.close(); if (i >= 0
 
 /* ---------- Compartir ---------- */
 const waLink = txt => `https://wa.me/?text=${encodeURIComponent(txt + ' ' + location.href.split('#')[0])}`;
-$('#shareWa').href = waLink(`🙏 Rosario perpetuo por el eterno descanso de ${CONFIG.NOMBRE}. 9 días, 24 horas. Elige tu hora:`);
+$('#shareWa').href = waLink(`🙏 Misionera, Esposa y Madre: Rosario perpetuo por el alma de ${CONFIG.NOMBRE}, acompañando a Liliana Osa. 9 días, 24 horas. Elige tu hora:`);
 $('#copyLink').onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('#')[0]); toast('Enlace copiado'); } catch { toast(location.href); } };
 let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 3000); }
 
@@ -679,7 +704,7 @@ async function refresh() {
   catch (e) { console.error(e); $('#ahora').innerHTML = 'No se pudieron cargar los registros. Revisa tu conexión y recarga la página.'; }
 }
 (function init() {
-  document.title = `Rosario Perpetuo · ${CONFIG.NOMBRE}`;
+  document.title = `Rosario Perpetuo · ${CONFIG.NOMBRE} · Misionera, Esposa y Madre`;
   $('#nombreDifunto').textContent = CONFIG.NOMBRE;
   document.querySelectorAll('.nd').forEach(e => e.textContent = CONFIG.NOMBRE);
   if (CONFIG.FOTO_URL) { $('#foto').src = CONFIG.FOTO_URL; $('#foto').alt = CONFIG.NOMBRE; $('#foto').hidden = false; }
